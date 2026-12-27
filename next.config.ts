@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_HASH: hash,
     NEXT_PUBLIC_BUILD_TIME: String(Date.now()),
   },
+  // Who I am and where I have worked lives on the main site now.
+  async redirects() {
+    return ['/about', '/cv'].map((source) => ({ source, destination: 'https://www.brandons.sh', permanent: true }))
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders() }]
   },

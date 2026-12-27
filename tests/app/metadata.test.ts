@@ -5,13 +5,8 @@ vi.mock('../../content/projects/steward.mdx', () => ({ default: () => null }))
 vi.mock('../../content/projects/wordy.mdx', () => ({ default: () => null }))
 vi.mock('../../content/projects/cellarkeep.mdx', () => ({ default: () => null }))
 
-import { metadata as aboutMeta } from '@/app/about/page'
 import { metadata as contactMeta } from '@/app/contact/page'
 import { generateMetadata, generateStaticParams } from '@/app/projects/[slug]/page'
-
-test('about page has its own title', () => {
-  expect(String(aboutMeta.title)).toMatch(/about/i)
-})
 
 test('contact page has its own title', () => {
   expect(String(contactMeta.title)).toMatch(/contact/i)
@@ -33,8 +28,7 @@ test('meridian case study title names the project', async () => {
   expect(String(meta.title)).toMatch(/Meridian/)
 })
 
-test('about and contact carry their own canonical path', () => {
-  expect(aboutMeta.alternates?.canonical).toBe('/about')
+test('contact carries its own canonical path', () => {
   expect(contactMeta.alternates?.canonical).toBe('/contact')
 })
 

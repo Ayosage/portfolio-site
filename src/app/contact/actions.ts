@@ -39,7 +39,7 @@ export async function sendPing(_prev: PingState, formData: FormData): Promise<Pi
   if (verdict === 'too-fast') return { status: 'error', error: 'SENT TOO FAST. WAIT A MOMENT AND TRY AGAIN' }
 
   if (!limiter.allow(await clientKey())) {
-    return { status: 'error', error: 'TOO MANY PINGS FROM HERE. EMAIL ME INSTEAD' }
+    return { status: 'error', error: 'TOO MANY PINGS FROM HERE. TRY AGAIN LATER' }
   }
 
   const apiKey = process.env.RESEND_API_KEY
@@ -49,14 +49,20 @@ export async function sendPing(_prev: PingState, formData: FormData): Promise<Pi
     return { status: 'sent' }
   }
 
+  const to = process.env.CONTACT_TO
+  if (!to) {
+    console.error('[BS-01 PING] CONTACT_TO is not set')
+    return { status: 'error', error: 'MAIL NOT CONFIGURED. TRY AGAIN LATER' }
+  }
+
   const sent = await deliverPing(input, {
     apiKey,
-    to: process.env.CONTACT_TO ?? 'BrandonJoshuaPHL@gmail.com',
+    to,
     from: process.env.CONTACT_FROM,
   })
   if (!sent.ok) {
     console.error('[BS-01 PING] delivery failed:', sent.error)
-    return { status: 'error', error: `${sent.error}. EMAIL ME INSTEAD` }
+    return { status: 'error', error: `${sent.error}. TRY AGAIN LATER` }
   }
   return { status: 'sent' }
 }
