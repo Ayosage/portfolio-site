@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
   title: 'CV',
-  description: `${CV.name}'s CV: experience, projects and skills, on screen or as a PDF.`,
+  description: `${CV.name}'s CV: experience, projects and skills.`,
   path: '/cv',
 })
 
@@ -76,24 +76,6 @@ export default function Cv() {
       <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-[var(--phosphor-dim)]">
         {CV.location} <span aria-hidden="true">·</span> open to work: {CV.regions}
       </p>
-
-      <div className="mt-5 flex flex-wrap gap-2 text-xs uppercase tracking-[0.04em]">
-        <a
-          href={CV.pdf.href}
-          download={CV.pdf.filename}
-          className="inline-flex min-h-11 items-center border border-[var(--phosphor)] px-3.5 py-2"
-        >
-          Download ▸ PDF
-        </a>
-        <a
-          href={CV.pdf.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center border border-[var(--hairline)] px-3.5 py-2 text-[var(--phosphor-dim)] hover:border-[var(--phosphor-dim)] hover:text-[var(--phosphor)]"
-        >
-          Open PDF ↗
-        </a>
-      </div>
 
       <div className="prose-body mt-6 max-w-[60ch] text-sm leading-relaxed">
         <p>{CV.summary}</p>

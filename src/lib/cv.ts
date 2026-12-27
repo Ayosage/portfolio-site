@@ -12,8 +12,7 @@ export type CvPort = { label: string; href: string }
 
 /**
  * The CV as the terminal renders it. Every claim here is public elsewhere:
- * the About spec sheet, the case studies, the MISC index, or the resume PDF
- * at /resume.pdf, which this file mirrors. Keep the two in step.
+ * the About spec sheet, the case studies, or the MISC index.
  */
 export const CV = {
   name: 'Brandon Smith',
@@ -22,7 +21,6 @@ export const CV = {
     'I\'m a software engineer at JPMorgan Chase, where I\'ve worked since 2023 on Java 21 and Spring services for Apple Card Promotional Services and the AWS infrastructure and observability behind them. Outside work I build full-stack and web3 projects.',
   location: 'Philadelphia, PA',
   regions: 'Philadelphia · NYC · New Jersey · Delaware · Remote',
-  pdf: { href: '/resume.pdf', filename: 'Brandon-Smith-CV.pdf' },
   experience: [
     {
       org: 'JPMorgan Chase & Co.',

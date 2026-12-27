@@ -24,11 +24,3 @@ test('github and linkedin ports open in a new tab without a referrer', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   }
 })
-
-test('about resume button saves the PDF instead of opening it', () => {
-  render(<About />)
-  const link = screen.getByRole('link', { name: /resume/i })
-  expect(link).toHaveAttribute('href', '/resume.pdf')
-  expect(link).toHaveAttribute('download')
-  expect(link).not.toHaveAttribute('target')
-})
