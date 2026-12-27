@@ -4,7 +4,7 @@ import { PROJECTS, projectLinks } from '@/lib/projects'
 describe('project links', () => {
   it('Meridian points at its live client and its source', () => {
     expect(projectLinks('meridian')).toEqual([
-      { label: 'LIVE', href: 'https://meridian-client-fawn.vercel.app' },
+      { label: 'LIVE', href: 'https://meridian.brandon.party' },
       { label: 'SOURCE', href: 'https://github.com/Ayosage/meridian' },
     ])
   })

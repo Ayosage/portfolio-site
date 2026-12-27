@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     featured: false,
     blurb: 'The Catan base game with original names and art, on a 3D board in the browser. Up to four players. The server owns the rules, so nobody can cheat.',
     links: [
-      { label: 'LIVE', href: 'https://meridian-client-fawn.vercel.app' },
+      { label: 'LIVE', href: 'https://meridian.brandon.party' },
       { label: 'SOURCE', href: 'https://github.com/Ayosage/meridian' },
     ],
   },
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     featured: false,
     blurb: 'Wordle as a race for two to eight players. Same word each round, six guesses, three minutes. Fewest guesses wins the round and points add up over six.',
     links: [
-      { label: 'LIVE', href: 'https://wordy-client.vercel.app' },
+      { label: 'LIVE', href: 'https://wordy.brandon.party' },
       { label: 'SOURCE', href: 'https://github.com/Ayosage/wordy-champions' },
     ],
   },
