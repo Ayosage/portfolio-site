@@ -17,8 +17,7 @@ export function GaugeCluster() {
         STATUS
         <div className="well-val">
           <span aria-hidden="true" className="lens mr-1 !h-[7px] !w-[7px] align-[-1px]" />
-          <span className="sm:hidden">OPEN</span>
-          <span className="hidden sm:inline">OPEN TO WORK</span>
+          ONLINE
         </div>
       </div>
       <Scope />

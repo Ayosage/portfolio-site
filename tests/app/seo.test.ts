@@ -16,8 +16,6 @@ test('sitemap lists every public route on the canonical host', () => {
   const urls = sitemap().map((e) => e.url)
   expect(urls).toEqual([
     'https://terminal.brandons.sh',
-    'https://terminal.brandons.sh/about',
-    'https://terminal.brandons.sh/cv',
     'https://terminal.brandons.sh/contact',
     'https://terminal.brandons.sh/projects/meridian',
     'https://terminal.brandons.sh/projects/steward',

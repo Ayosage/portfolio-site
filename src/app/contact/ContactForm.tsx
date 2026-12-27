@@ -18,12 +18,6 @@ export function ContactForm() {
         ~/contact
       </p>
       <h1 className="phosphor-glow mt-5 text-balance text-4xl font-bold uppercase tracking-[-0.03em]">Contact</h1>
-      <p className="mt-2 text-xs text-[var(--phosphor-dim)]">
-        {'// or email me: '}
-        <a className="underline" href="mailto:BrandonJoshuaPHL@gmail.com">
-          BrandonJoshuaPHL@gmail.com
-        </a>
-      </p>
       <form action={action} className="mt-6 flex max-w-md flex-col gap-3 text-xs">
         {/* Bot traps: a field nobody sees, and when the form was drawn. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

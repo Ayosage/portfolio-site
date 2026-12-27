@@ -18,6 +18,7 @@ const human = () => ({ from: 'a@b.co', message: 'hello there', website: '', t: S
 beforeEach(() => {
   deliver.mockClear()
   vi.stubEnv('RESEND_API_KEY', 'test-key')
+  vi.stubEnv('CONTACT_TO', 'inbox@example.com')
 })
 
 test('honest submission delivers', async () => {
@@ -42,7 +43,7 @@ test('a burst from one address is throttled after three', async () => {
   ip = '203.0.113.10'
   for (let i = 0; i < 3; i++) await sendPing(idle, form(human()))
   const r = await sendPing(idle, form(human()))
-  expect(r).toEqual({ status: 'error', error: 'TOO MANY PINGS FROM HERE. EMAIL ME INSTEAD' })
+  expect(r).toEqual({ status: 'error', error: 'TOO MANY PINGS FROM HERE. TRY AGAIN LATER' })
   expect(deliver).toHaveBeenCalledTimes(3)
 })
 
@@ -51,5 +52,13 @@ test('a submission with no render timestamp at all is refused, not trusted', asy
   fd.delete('t')
   const r = await sendPing(idle, fd)
   expect(r).toEqual({ status: 'error', error: 'SENT TOO FAST. WAIT A MOMENT AND TRY AGAIN' })
+  expect(deliver).not.toHaveBeenCalled()
+})
+
+test('with no inbox configured it says so instead of sending somewhere', async () => {
+  ip = '203.0.113.11'
+  vi.stubEnv('CONTACT_TO', '')
+  const r = await sendPing(idle, form(human()))
+  expect(r).toEqual({ status: 'error', error: 'MAIL NOT CONFIGURED. TRY AGAIN LATER' })
   expect(deliver).not.toHaveBeenCalled()
 })
