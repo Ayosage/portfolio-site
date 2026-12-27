@@ -75,14 +75,6 @@ export default function About() {
           </tbody>
         </table>
       </div>
-
-      <a
-        href={CV.pdf.href}
-        download={CV.pdf.filename}
-        className="mt-7 inline-block border border-[var(--phosphor)] px-3.5 py-2 text-xs uppercase tracking-[0.04em]"
-      >
-        Download resume ▸ PDF
-      </a>
     </main>
   )
 }

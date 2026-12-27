@@ -3,33 +3,33 @@ import sitemap from '@/app/sitemap'
 import { SITE_URL, pageMetadata, siteMetadata } from '@/lib/site'
 
 test('site url is the canonical www host, no trailing slash', () => {
-  expect(SITE_URL).toBe('https://www.brandons.sh')
+  expect(SITE_URL).toBe('https://terminal.brandons.sh')
 })
 
 test('robots allows everything and points at the sitemap', () => {
   const r = robots()
   expect(r.rules).toEqual({ userAgent: '*', allow: '/' })
-  expect(r.sitemap).toBe('https://www.brandons.sh/sitemap.xml')
+  expect(r.sitemap).toBe('https://terminal.brandons.sh/sitemap.xml')
 })
 
 test('sitemap lists every public route on the canonical host', () => {
   const urls = sitemap().map((e) => e.url)
   expect(urls).toEqual([
-    'https://www.brandons.sh',
-    'https://www.brandons.sh/about',
-    'https://www.brandons.sh/cv',
-    'https://www.brandons.sh/contact',
-    'https://www.brandons.sh/projects/meridian',
-    'https://www.brandons.sh/projects/steward',
-    'https://www.brandons.sh/projects/wordy',
-    'https://www.brandons.sh/projects/cellarkeep',
-    'https://www.brandons.sh/projects/misc',
-    'https://www.brandons.sh/projects/stagepass',
+    'https://terminal.brandons.sh',
+    'https://terminal.brandons.sh/about',
+    'https://terminal.brandons.sh/cv',
+    'https://terminal.brandons.sh/contact',
+    'https://terminal.brandons.sh/projects/meridian',
+    'https://terminal.brandons.sh/projects/steward',
+    'https://terminal.brandons.sh/projects/wordy',
+    'https://terminal.brandons.sh/projects/cellarkeep',
+    'https://terminal.brandons.sh/projects/misc',
+    'https://terminal.brandons.sh/projects/stagepass',
   ])
 })
 
 test('root metadata declares base url, canonical, open graph and twitter card', () => {
-  expect(String(siteMetadata.metadataBase)).toBe('https://www.brandons.sh/')
+  expect(String(siteMetadata.metadataBase)).toBe('https://terminal.brandons.sh/')
   expect(siteMetadata.alternates?.canonical).toBe('/')
   expect(siteMetadata.openGraph).toMatchObject({
     type: 'website',

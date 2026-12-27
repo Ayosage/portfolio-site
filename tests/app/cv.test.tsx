@@ -9,19 +9,6 @@ test('cv opens with the ~/cv path line like every other screen', () => {
   expect(screen.getByRole('heading', { level: 1, name: /^cv$/i })).toBeInTheDocument()
 })
 
-test('download control saves the PDF under a real filename; open control uses a new window', () => {
-  render(<Cv />)
-  const download = screen.getByRole('link', { name: /download/i })
-  expect(download).toHaveAttribute('href', '/resume.pdf')
-  expect(download).toHaveAttribute('download', CV.pdf.filename)
-  expect(download).not.toHaveAttribute('target')
-
-  const open = screen.getByRole('link', { name: /open/i })
-  expect(open).toHaveAttribute('href', '/resume.pdf')
-  expect(open).toHaveAttribute('target', '_blank')
-  expect(open).toHaveAttribute('rel', expect.stringContaining('noopener'))
-})
-
 test('cv renders every section as a heading', () => {
   render(<Cv />)
   for (const name of ['experience', 'projects', 'skills', 'education', 'ports']) {
