@@ -6,9 +6,7 @@ import { playClick } from '@/lib/sound'
 
 const KEYS = [
   { label: 'F1 WORK', href: '/' },
-  { label: 'F2 ABOUT', href: '/about' },
-  { label: 'F3 CV', href: '/cv' },
-  { label: 'F4 PING', href: '/contact', alert: true },
+  { label: 'F2 PING', href: '/contact', alert: true },
 ]
 
 export function FKeyRow() {

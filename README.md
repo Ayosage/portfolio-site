@@ -13,7 +13,7 @@ Vercel, static-first. Push to `main` → production. Preview deploys on PRs.
 Environment variables (Vercel project settings; see `.env.example`):
 
 - `RESEND_API_KEY` — contact-form delivery. Required in production; without it
-  the PING form reports "MAIL NOT CONFIGURED" and points people at the mailto.
+  the PING form reports "MAIL NOT CONFIGURED".
 - `CONTACT_TO` — inbox for pings (defaults to the footer address).
 - `CONTACT_FROM` — optional verified sender; defaults to Resend's onboarding sender.
 

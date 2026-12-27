@@ -13,7 +13,7 @@ export default function Home() {
         Smith<span aria-hidden="true" className="cursor-blink" />
       </h1>
       <p className="mt-3 max-w-[60ch] text-[12px] leading-relaxed text-[var(--phosphor-dim)]">
-        {'// full-stack engineer in Philadelphia. Java, TypeScript and AWS at JPMorgan Chase.'}
+        {'// full-stack engineer. I make games.'}
       </p>
 
       <section aria-label="media index" className="mt-4 border border-[var(--hairline)] sm:mt-5">
@@ -67,13 +67,8 @@ export default function Home() {
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/brandon-joshua-s-7001b21b9/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center hover:underline">
-              PORT-B ▸ LINKEDIN ↗
-            </a>
-          </li>
-          <li>
             <Link href="/contact" className="inline-flex min-h-10 items-center hover:underline">
-              PORT-C ▸ EMAIL ▸
+              PORT-B ▸ CONTACT ▸
             </Link>
           </li>
         </ul>
