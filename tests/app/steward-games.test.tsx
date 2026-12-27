@@ -32,7 +32,7 @@ test('the Steward page opens with its intro, then each game with a description a
   expect(within(games).getByText(/Catan base game/)).toBeInTheDocument()
   expect(within(games).getByText(/Wordle as a race/)).toBeInTheDocument()
   const live = within(games).getAllByRole('link', { name: /^LIVE/ })
-  expect(live.map((l) => l.getAttribute('href'))).toEqual(['https://meridian-client-fawn.vercel.app', 'https://wordy-client.vercel.app'])
+  expect(live.map((l) => l.getAttribute('href'))).toEqual(['https://meridian.brandon.party', 'https://wordy.brandon.party'])
   expect(within(games).getAllByRole('link', { name: /^SOURCE/ })).toHaveLength(2)
 })
 
